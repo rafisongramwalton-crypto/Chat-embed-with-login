@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home - Chat</title>
+    <link rel="icon" href="/static/favicon.png" type="image/png">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap');
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            margin: 0;
+            background-color: #f4f7f6;
+            color: #333;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .header .welcome {
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        .header .logout-link {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            padding: 8px 15px;
+            border: 2px solid white;
+            border-radius: 20px;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        .header .logout-link:hover {
+            background-color: white;
+            color: #764ba2;
+        }
+
+        /* The chat widget will be positioned by its own script,
+           but we can ensure the body takes full height */
+        html, body {
+            height: 100%;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <div class="welcome">
+            Welcome {{ username }}
+        </div>
+        <a href="/logout" class="logout-link">Logout</a>
+    </div>
+
+   <!--
+Paste this script at the bottom of your HTML before the </body>
+tag.
+See more style and config options on our docs
+https://github.com/Mintplex-Labs/anythingllmembed/blob/main/README.md
+-->
+<script>
+    const anythingLLMEmbed = {
+        id: "caa7b050-bced-4fed-a03a-a5248280f85c",
+        apiUrl: `http://${window.location.hostname}:3001/api/embed`,
+        scriptSrc: `http://${window.location.hostname}:3000/embed/anythingllm-chat-widget.min.js`
+    };
+
+    const script = document.createElement("script");
+    script.setAttribute("data-embed-id", anythingLLMEmbed.id);
+    script.setAttribute("data-base-api-url", anythingLLMEmbed.apiUrl);
+    script.setAttribute("data-username", "{{ username }}");
+    script.setAttribute("data-chat-icon", "support");
+    script.setAttribute("data-assistant-name", "Walton AI Chat Assistant");
+    script.setAttribute("data-brand-image-url", "/static/walton-logo.png");
+    script.setAttribute("data-assistant-icon", "/static/walton-logo.png");
+    script.setAttribute("data-sponsor-link", "https://www.waltonhil.com/");
+    script.setAttribute("data-sponsor-text", "Powered by Walton AI Team");
+    script.setAttribute("data-greeting", "Welcome to Walton AI Chat assistant. How can I help you today?");
+    script.setAttribute("data-send-message-text", "Welcome to Walton AI Chat assistant. Ask me anything?");
+    script.setAttribute("data-reset-chat-text", "Start a New Chat");
+    script.src = anythingLLMEmbed.scriptSrc;
+    document.body.appendChild(script);
+</script>
+<!-- AnythingLLM (https://anythingllm.com) -->
+</body>
+</html>
