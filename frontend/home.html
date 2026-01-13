@@ -67,7 +67,7 @@ tag.
 See more style and config options on our docs
 https://github.com/Mintplex-Labs/anythingllmembed/blob/main/README.md
 -->
-<script>
+<!-- <script>
     const anythingLLMEmbed = {
         id: "caa7b050-bced-4fed-a03a-a5248280f85c",
         apiUrl: `http://${window.location.hostname}:3001/api/embed`,
@@ -90,6 +90,25 @@ https://github.com/Mintplex-Labs/anythingllmembed/blob/main/README.md
     script.src = anythingLLMEmbed.scriptSrc;
     document.body.appendChild(script);
 </script>
-<!-- AnythingLLM (https://anythingllm.com) -->
+AnythingLLM (https://anythingllm.com) -->
+
+
+
+<script
+    data-embed-id="caa7b050-bced-4fed-a03a-a5248280f85c"
+    data-base-api-url="http://localhost:3001/api/embed"
+    data-username="{{ username }}"
+    data-chat-icon="support"
+    data-assistant-name="Walton AI Chat Assistant"
+    data-brand-image-url="/static/walton-logo.png"
+    data-assistant-icon="/static/walton-logo.png"
+    data-sponsor-link="https://www.waltonhil.com/"
+    data-sponsor-text="Powered by Walton AI Team"
+    data-greeting="Welcome to Walton AI Chat assistant. How can I help you today?"
+    data-send-message-text="Welcome to Walton AI Chat assistant. Ask me anything?"
+    data-reset-chat-text="Start a New Chat"
+    src="http://localhost:3000/embed/anythingllm-chat-widget.min.js"
+    ></script>
+
 </body>
 </html>
